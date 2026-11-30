@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1630" role="img" aria-labelledby="title desc">
+<title id="title">Discover and invoke an adopted AU</title><desc id="desc">Session 3 · publication prepares discovery; invocation crosses a different boundary. Read from top to bottom. Solid arrows are requests; dashed arrows are replies. Shaded notes mark checks or limits.</desc>
+<defs><marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0f618c"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#203847}.title{font-size:30px;font-weight:700}.subtitle{font-size:18px;fill:#536875}.lane{font-size:20px;font-weight:700}.message{font-size:18px;paint-order:stroke;stroke:white;stroke-width:9px;stroke-linejoin:round}.note{font-size:18px}.phase{font-size:20px;font-weight:700;fill:#0f618c}</style>
+<rect width="1200" height="1630" fill="white"/>
+<text x="35" y="45" class="title">Discover and invoke an adopted AU</text>
+<text x="35" y="78" class="subtitle">Session 3 · publication prepares discovery; invocation crosses a different boundary.</text>
+<path d="M110.0 174V1490" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="23.0" y="112" width="174" height="62" rx="9" fill="#eaf1fb" stroke="#32649a"/>
+<text x="110.0" y="150" class="lane" text-anchor="middle">Planner</text>
+<path d="M306.0 174V1490" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="219.0" y="112" width="174" height="62" rx="9" fill="#f0ecfa" stroke="#715391"/>
+<text x="306.0" y="150" class="lane" text-anchor="middle">Local registry</text>
+<path d="M502.0 174V1490" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="415.0" y="112" width="174" height="62" rx="9" fill="#eaf1fb" stroke="#32649a"/>
+<text x="502.0" y="139" class="lane" text-anchor="middle">Directory</text>
+<text x="502.0" y="162" class="lane" text-anchor="middle">adapter</text>
+<path d="M698.0 174V1490" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="611.0" y="112" width="174" height="62" rx="9" fill="#f0ecfa" stroke="#715391"/>
+<text x="698.0" y="139" class="lane" text-anchor="middle">AGNTCY</text>
+<text x="698.0" y="162" class="lane" text-anchor="middle">Directory</text>
+<path d="M894.0 174V1490" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="807.0" y="112" width="174" height="62" rx="9" fill="#eaf1fb" stroke="#32649a"/>
+<text x="894.0" y="150" class="lane" text-anchor="middle">EVE bridge</text>
+<path d="M1090.0 174V1490" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="1003.0" y="112" width="174" height="62" rx="9" fill="#e7f4ee" stroke="#23775b"/>
+<text x="1090.0" y="150" class="lane" text-anchor="middle">EVE runtime</text>
+<rect x="35" y="196" width="1130" height="82" rx="8" fill="#eaf1fb" stroke="#32649a"/>
+<text x="52" y="223" class="note">Before a run: accept the native EVE agent, register its adopted bridge, then publish all active AU records.</text>
+<text x="52" y="247" class="note">session3-adopt performs the registration/publication setup; it is not repeated as part of each invocation.</text>
+<rect x="25" y="290" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="316" class="phase">Discover current records and match local adoption</text>
+<path d="M110.0 415H306.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="369" class="message">1  List local cards</text>
+<path d="M306.0 507H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="461" class="message">Current local cards</text>
+<path d="M110.0 599H502.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="553" class="message">2  Request discovered AU records</text>
+<path d="M502.0 691H698.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="512.0" y="645" class="message">3  Search and pull</text>
+<path d="M698.0 783H502.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="512.0" y="737" class="message">OASF records and IDs</text>
+<path d="M502.0 875H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="829" class="message">Discovered records and content IDs</text>
+<rect x="35" y="900" width="1130" height="82" rx="8" fill="#fbeeed" stroke="#a94d44"/>
+<text x="52" y="927" class="note">4  Match records to approved local bindings, including contract, runtime endpoint and provenance.</text>
+<text x="52" y="951" class="note">Unavailable Directory or missing/stale current publications stop a new run before any AU invocation.</text>
+<rect x="35" y="1000" width="1130" height="58" rx="8" fill="#eaf1fb" stroke="#32649a"/>
+<text x="52" y="1027" class="note">5  Allocate the fixed task plan, then validate the composition. Parse the CV and assess fit first.</text>
+<rect x="25" y="1070" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="1096" class="phase">Invoke the interviewer with the earlier assessment</text>
+<path d="M110.0 1195H894.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="1149" class="message">6  A2A message/send: assessment, optional parsed CV and trace ID</text>
+<path d="M894.0 1287H1090.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="904.0" y="1241" class="message">7  Create session;</text>
+<text x="904.0" y="1265" class="message">send bounded input</text>
+<path d="M1090.0 1379H894.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="904.0" y="1333" class="message">Final assistant text</text>
+<path d="M894.0 1471H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="1425" class="message">8  Parsed questions/report, presence signals and trace ID</text>
+<path d="M35 1502H1165" stroke="#d8e3ea"/>
+<text x="35" y="1534" class="subtitle">The bridge calls the real EVE client. A fresh native session is created for each invocation.</text>
+<text x="35" y="1559" class="subtitle">Lab: records match local adoption. This does not verify a publisher or grant per-action authority.</text>
+<text x="35" y="1584" class="subtitle">Production: verify supplier/runtime identity and enforce delegated permission at the invocation boundary.</text>
+</svg>

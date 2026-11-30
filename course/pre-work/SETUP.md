@@ -27,7 +27,7 @@ The example configures:
 
 For both models hosted by Ollama, start from [`.env.ollama.example`](../../.env.ollama.example) instead: `cp .env.ollama.example .env` (Windows: `copy .env.ollama.example .env`). It configures GPT-OSS 120B and Clef 27B; put the same Ollama key in `LLM_API_KEY` and `DECISION_API_KEY`. No local Ollama installation is needed. Hosted Clef requires a paid plan or usage credits. As checked on 26 October 2026, Clef Flash is listed for local use; the hosted example uses Clef. See [Ollama's decision API](https://docs.ollama.com/capabilities/decision). This is a configuration example, not a completed course rehearsal with this hosted pair.
 
-Run `./scripts/test_model_provider.sh` (Windows: `scripts\test_model_provider.bat`). It makes a small real generation request and should finish with `result=PASS`. This check does not test the decision model; the first Session 1 CV run tests that path. Keys on Spark are not transferred by Git.
+Run `./scripts/test_model_provider.sh` (Windows: `scripts\test_model_provider.bat`). It makes a small real generation request and should finish with `result=PASS`. This check does not test the decision model; the first Session 1 CV run tests that path. Provider keys are private to each machine and are not transferred by Git.
 
 The key names describe their jobs, not their vendors. `PROVIDER=openai` selects
 the OpenAI-compatible protocol; it does not require an OpenAI account. For

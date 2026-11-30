@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1554" role="img" aria-labelledby="title desc">
+<title id="title">From source to stored knowledge</title><desc id="desc">Session 2 · the evaluator asks for a judgement; the reporter controls publication. Read from top to bottom. Solid arrows are requests; dashed arrows are replies. Shaded notes mark checks or limits.</desc>
+<defs><marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0f618c"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#203847}.title{font-size:30px;font-weight:700}.subtitle{font-size:18px;fill:#536875}.lane{font-size:20px;font-weight:700}.message{font-size:18px;paint-order:stroke;stroke:white;stroke-width:9px;stroke-linejoin:round}.note{font-size:18px}.phase{font-size:20px;font-weight:700;fill:#0f618c}</style>
+<rect width="1200" height="1554" fill="white"/>
+<text x="35" y="45" class="title">From source to stored knowledge</text>
+<text x="35" y="78" class="subtitle">Session 2 · the evaluator asks for a judgement; the reporter controls publication.</text>
+<path d="M110.0 174V1414" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="23.0" y="112" width="174" height="62" rx="9" fill="#eaf1fb" stroke="#32649a"/>
+<text x="110.0" y="150" class="lane" text-anchor="middle">Planner</text>
+<path d="M306.0 174V1414" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="219.0" y="112" width="174" height="62" rx="9" fill="#e7f4ee" stroke="#23775b"/>
+<text x="306.0" y="150" class="lane" text-anchor="middle">Parser AU</text>
+<path d="M502.0 174V1414" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="415.0" y="112" width="174" height="62" rx="9" fill="#e7f4ee" stroke="#23775b"/>
+<text x="502.0" y="150" class="lane" text-anchor="middle">Evaluator AU</text>
+<path d="M698.0 174V1414" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="611.0" y="112" width="174" height="62" rx="9" fill="#fff3dc" stroke="#94621c"/>
+<text x="698.0" y="150" class="lane" text-anchor="middle">Decision API</text>
+<path d="M894.0 174V1414" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="807.0" y="112" width="174" height="62" rx="9" fill="#e7f4ee" stroke="#23775b"/>
+<text x="894.0" y="150" class="lane" text-anchor="middle">Reporter AU</text>
+<path d="M1090.0 174V1414" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="1003.0" y="112" width="174" height="62" rx="9" fill="#f0ecfa" stroke="#715391"/>
+<text x="1090.0" y="150" class="lane" text-anchor="middle">Wiki tool</text>
+<rect x="25" y="190" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="216" class="phase">After the ingest plan has been allocated and checked</text>
+<path d="M110.0 315H306.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="269" class="message">1  Parse source</text>
+<path d="M306.0 407H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="361" class="message">Fields and quotes</text>
+<path d="M110.0 499H502.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="453" class="message">2  Assess the extracted note and its source reference</text>
+<path d="M502.0 591H698.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="512.0" y="545" class="message">3  Request promote,</text>
+<text x="512.0" y="569" class="message">reject or review</text>
+<path d="M698.0 683H502.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="512.0" y="637" class="message">Choice and evidence</text>
+<rect x="35" y="708" width="1130" height="82" rx="8" fill="#eaf1fb" stroke="#32649a"/>
+<text x="52" y="735" class="note">4  Evaluator code checks uncertainty and usable passages. A doubtful promotion becomes review.</text>
+<text x="52" y="759" class="note">The parser uses generation. The promotion AU uses the bounded decision as its main model output.</text>
+<path d="M502.0 875H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="829" class="message">Promotion result, decision evidence and retained parsed quotes</text>
+<path d="M110.0 967H894.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="921" class="message">5  Produce the ingest summary</text>
+<rect x="25" y="986" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="1012" class="phase">Publish only when the promotion result permits it</text>
+<path d="M894.0 1111H1090.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="904.0" y="1065" class="message">6  If promote=true,</text>
+<text x="904.0" y="1089" class="message">call write_ingest</text>
+<path d="M1090.0 1203H894.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="904.0" y="1157" class="message">Storage result</text>
+<rect x="35" y="1228" width="1130" height="82" rx="8" fill="#fbeeed" stroke="#a94d44"/>
+<text x="52" y="1255" class="note">For reject or review, the reporter skips the write. The recorded run keeps the withheld material.</text>
+<text x="52" y="1279" class="note">There is no separate human promotion queue in this implementation.</text>
+<path d="M894.0 1395H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="1349" class="message">7  Summary and stored/skipped result</text>
+<path d="M35 1426H1165" stroke="#d8e3ea"/>
+<text x="35" y="1458" class="subtitle">The wiki lane is a registered tool bridge backed by MCP. Requests and replies belong to the same run.</text>
+<text x="35" y="1483" class="subtitle">Lab: conditional writes and source references. A promotion does not establish that a source is true.</text>
+<text x="35" y="1508" class="subtitle">Production: distinguish permission to submit, promote, publish and retrieve; keep source provenance.</text>
+</svg>

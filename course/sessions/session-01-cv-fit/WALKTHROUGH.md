@@ -71,6 +71,13 @@ by the course workflow; this is bounded planning, not arbitrary process design.
 
 ## 3. Follow the selection and the result
 
+![CV request, allocation and execution sequence](../../diagrams/sequence-cv.svg)
+
+Read down the diagram as the run progresses. Solid arrows are calls and dashed
+arrows are replies. The registry supplies context before task proposal. All
+required tasks must pass allocation and composition checks before the first
+application AU runs. Each application call returns before the next begins.
+
 Open **AU selection**, select the assessment task and work through the stages:
 
 1. **Proposed task:** what work was requested, and where did the plan come from?
@@ -82,8 +89,9 @@ Open **AU selection**, select the assessment task and work through the stages:
 4. **Composition check:** did the whole plan retain the required tasks and
    their upstream evidence? Checking each AU separately would not catch a
    report that bypassed the assessment.
-5. **Accepted binding:** which concrete AU was authorised to execute after
-   those checks? A returned model choice is not yet an accepted binding.
+5. **Accepted binding:** which concrete AU passed the course's selection and
+   composition checks? A returned model choice is not yet an accepted binding.
+   This does not authenticate a caller or grant access to enterprise resources.
 
 The choice uses the task purpose and your **Assessment emphasis**. If you leave
 that field blank, it uses the first 16,000 characters of the job description,
@@ -109,6 +117,17 @@ Return to **Studio · all controls** to inspect the trace boundaries:
 If selection is held, inspect its recorded reason in **AU selection**. No
 application AU should have run. Resolve provider errors through the setup
 guide; inspect a low probability or no-fit result as a decision to review.
+
+**Inspect a refusal:** for a held run, compare the allocation evidence with the
+trace. Find the hold reason and confirm there are no application AU invocation
+events after it. If your runs all pass, use the optional probability-policy
+experiment in step 6; an out-of-scope emphasis is not guaranteed to cause a hold.
+
+**Security boundary:** treat the CV and job description as untrusted evidence.
+Neither can grant permission to read another file or call another tool. This
+lab checks eligible contracts and the plan; it does not authenticate each
+caller or enforce delegated user permissions. Identify where those checks
+would belong before deploying the same workflow against real personnel data.
 
 For example, a returned probability of `0.6448` is below the default `0.65`
 minimum, so the planner holds the choice even though it ranked first. The gate

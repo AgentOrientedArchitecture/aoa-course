@@ -121,8 +121,9 @@ event counts and submits one deliberately mismatched digest, which should fail:
 Expected: retry status `200`, unchanged event count and mismatched-digest status
 `409`. A different decision or different notes also returns a conflict. The
 database records one review and one release/quarantine; retrying does not add
-another. With a newly held case, missing notes are rejected and a wrong digest
-cannot approve the draft.
+another. This completed-case check exercises the conflict with the recorded
+review. With a newly held case, the separate exact-result check rejects a
+wrong digest before approval; missing notes are also rejected.
 
 ## Discussion
 

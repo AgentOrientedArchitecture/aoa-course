@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1658" role="img" aria-labelledby="title desc">
+<title id="title">From intent to result</title><desc id="desc">Session 1 · follow the request, the choices and the returned evidence. Read from top to bottom. Solid arrows are requests; dashed arrows are replies. Shaded notes mark checks or limits.</desc>
+<defs><marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0f618c"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#203847}.title{font-size:30px;font-weight:700}.subtitle{font-size:18px;fill:#536875}.lane{font-size:20px;font-weight:700}.message{font-size:18px;paint-order:stroke;stroke:white;stroke-width:9px;stroke-linejoin:round}.note{font-size:18px}.phase{font-size:20px;font-weight:700;fill:#0f618c}</style>
+<rect width="1200" height="1658" fill="white"/>
+<text x="35" y="45" class="title">From intent to result</text>
+<text x="35" y="78" class="subtitle">Session 1 · follow the request, the choices and the returned evidence.</text>
+<path d="M110.0 174V1518" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="23.0" y="112" width="174" height="62" rx="9" fill="#ffffff" stroke="#5b6c78"/>
+<text x="110.0" y="150" class="lane" text-anchor="middle">Studio</text>
+<path d="M355.0 174V1518" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="268.0" y="112" width="174" height="62" rx="9" fill="#eaf1fb" stroke="#32649a"/>
+<text x="355.0" y="150" class="lane" text-anchor="middle">Planner service</text>
+<path d="M600.0 174V1518" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="513.0" y="112" width="174" height="62" rx="9" fill="#f0ecfa" stroke="#715391"/>
+<text x="600.0" y="150" class="lane" text-anchor="middle">Registry</text>
+<path d="M845.0 174V1518" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="758.0" y="112" width="174" height="62" rx="9" fill="#fff3dc" stroke="#94621c"/>
+<text x="845.0" y="150" class="lane" text-anchor="middle">Model services</text>
+<path d="M1090.0 174V1518" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>
+<rect x="1003.0" y="112" width="174" height="62" rx="9" fill="#e7f4ee" stroke="#23775b"/>
+<text x="1090.0" y="150" class="lane" text-anchor="middle">Application AUs</text>
+<rect x="25" y="190" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="216" class="phase">Prepare the work</text>
+<path d="M110.0 315H355.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="269" class="message">1  Submit input references,</text>
+<text x="120.0" y="293" class="message">job and emphasis</text>
+<path d="M355.0 407H600.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="361" class="message">2  List capability cards</text>
+<path d="M600.0 499H355.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="453" class="message">Contracts and lifecycle</text>
+<path d="M355.0 591H845.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="545" class="message">3  Ask the generation model to propose the required tasks</text>
+<path d="M845.0 683H355.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="637" class="message">Proposed tasks and dependencies</text>
+<rect x="35" y="708" width="1130" height="58" rx="8" fill="#eaf1fb" stroke="#32649a"/>
+<text x="52" y="735" class="note">An invalid or failed proposal uses the recorded course fallback. Required responsibilities remain bounded.</text>
+<rect x="25" y="778" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="804" class="phase">Allocate and check before application execution</text>
+<rect x="35" y="836" width="1130" height="58" rx="8" fill="#eaf1fb" stroke="#32649a"/>
+<text x="52" y="863" class="note">4  Filter cards for approved lifecycle and compatible inputs/outputs. One eligible AU binds without a model call.</text>
+<path d="M355.0 979H845.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="933" class="message">5  If several AUs are eligible, request a bounded decision</text>
+<path d="M845.0 1071H355.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="1025" class="message">Chosen AU or no suitable capability, with available decision evidence</text>
+<rect x="35" y="1096" width="1130" height="82" rx="8" fill="#fbeeed" stroke="#a94d44"/>
+<text x="52" y="1123" class="note">6  Validate the whole composition before accepting bindings.</text>
+<text x="52" y="1147" class="note">No fit, an invalid choice or a failed check holds the run before application AUs execute.</text>
+<rect x="25" y="1190" width="1150" height="38" rx="7" fill="#f1f6f9"/>
+<text x="42" y="1216" class="phase">Execute the accepted tasks in order</text>
+<path d="M355.0 1315H1090.0" stroke="#0f618c" stroke-width="2" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="1269" class="message">7  Invoke over A2A: parser, selected evaluator, then reporter</text>
+<text x="365.0" y="1293" class="message">Each task receives its required upstream outputs</text>
+<path d="M1090.0 1407H355.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="365.0" y="1361" class="message">Each AU returns outputs and observed signals before the next task runs</text>
+<path d="M355.0 1499H110.0" stroke="#0f618c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#seq-arrow)"/>
+<text x="120.0" y="1453" class="message">8  Return result</text>
+<text x="120.0" y="1477" class="message">and recorded trace</text>
+<path d="M35 1530H1165" stroke="#d8e3ea"/>
+<text x="35" y="1562" class="subtitle">Application AUs can call their declared tools or models inside their own boundary.</text>
+<text x="35" y="1587" class="subtitle">The allocator uses task purpose and job/emphasis, not CV contents. Uploaded job text is read before planning.</text>
+<text x="35" y="1612" class="subtitle">Lab: selection and composition checks. Production: authenticate callers and enforce access to each resource.</text>
+</svg>

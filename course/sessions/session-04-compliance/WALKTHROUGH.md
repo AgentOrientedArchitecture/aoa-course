@@ -129,6 +129,12 @@ The earlier rejected run remains as evidence. Submit a new run below.
 
 ## 2. Produce and review the CV assessment
 
+![Eligibility, saved draft and exact-result review sequence](../../diagrams/sequence-review.svg)
+
+Follow the calls down the page. Governance first decides whether the selected
+plan may run. The CV AUs then produce the draft. The store preserves that exact
+output before the human reviews it; release does not generate a replacement.
+
 In **Studio · all controls**, return to **CV fit** with the same inputs. The deterministic
 `evaluator-plan-governance` check permits execution only when the selected
 card declaration, result-release control and cited Annex III employment and
@@ -163,6 +169,20 @@ The planner commits review and release/quarantine together. Retrying the same
 review returns the recorded outcome without a second release; a conflicting
 review fails. The optional [persistence reference](DURABLE-CASES.md#check-a-repeated-review-request)
 shows how to inspect that API behaviour. No second walkthrough is needed.
+
+**Inspect a refusal:** the optional API check above retries an already-recorded
+review and then sends a deliberately wrong digest. Expect status `409` for
+the conflicting review, with no new release. Because the case has already
+been reviewed, this exercises retry/conflict protection. A fresh held case
+also checks that the submitted digest matches its saved draft. The check
+operates on requests, not by editing the saved result. Studio supplies the
+correct digest automatically, so this API inspection is optional.
+
+**Security boundary:** the server records its configured reviewer label. It
+does not prove who clicked the button. In production, authenticate that person,
+check their authority to review this case/action, and bind that decision to
+the exact result. A valid digest establishes a record match, not the reviewer's
+identity or permission.
 
 Current CV AUs only read, compute and draft. A result hold cannot undo an email,
 database write or other external action already performed. If the process stops

@@ -50,7 +50,9 @@ Keeping these responsibilities distinct allows a framework or discovery service 
 
 ![Planner to AOA bridge to real EVE runtime and back](../../diagrams/eve-invocation.svg)
 
-1. The planner searches AGNTCY, pulls the OASF records and matches their bindings against current approved local cards. It resolves `interviewer-questions` as the final step in the CV/interview workflow and records the Directory content ID. The inputs are the prior assessment and optional structured CV.
+![Publication, discovery and EVE invocation in time order](../../diagrams/sequence-eve.svg)
+
+1. The planner reads the current local cards, then requests discovered records from the course Directory adapter. The adapter searches AGNTCY and pulls the OASF records. The planner matches their bindings against approved local cards, resolves the fixed task plan and validates the composition. It records the Directory content IDs. `interviewer-questions` is the final step; its inputs are the earlier assessment and optional structured CV.
 2. It sends an A2A JSON-RPC `message/send` request to the adopted card's endpoint. The request carries the capability ID and shared `trace_id`.
 3. The bridge extracts inputs and builds a JSON-in/JSON-out message using the capability card. It does not implement the interviewer's reasoning.
 4. The bridge's `eve/client` creates an EVE session and sends the message. The actual EVE runtime executes the learner agent using the configured model. A fresh native session is created for each invocation; this lab does not teach cross-request interview memory.

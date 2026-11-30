@@ -91,20 +91,20 @@ d.text(40, 595, 'AU code sends uncertain choices and promotions with no usable p
 d.text(40, 630, 'Review is recorded and withheld. There is no separate human promotion queue.', 'sub')
 d.save()
 
-d = Diagram('eve-adoption', 'Build, discover and adopt', 'Session 3 · EVE runs the agent; Directory stores its description; AOA composes the capability.', 800)
+d = Diagram('eve-adoption', 'Build, discover and adopt', 'Session 3 · EVE runs the agent; Directory discovers AUs; AOA checks adoption and composes the work.', 800)
 d.box(40, 145, 300, 150, 'Native EVE', ['Author and test the interviewer', 'agent.ts + instructions.md', 'No AOA registration yet'], 'au')
 d.box(450, 145, 300, 150, 'Course adoption bridge', ['Reuse the authored files', 'Add card, Agent ID and trace', 'Expose the A2A boundary'])
-d.box(860, 145, 300, 150, 'Local AOA registry', ['Live capability and endpoint', 'Contract + lifecycle metadata', 'Used by this course planner'])
+d.box(860, 145, 300, 150, 'Local AOA registry', ['Live capability and endpoint', 'Contract + lifecycle metadata', 'Adoption authority, not discovery'])
 d.box(40, 470, 300, 155, 'AGNTCY Directory', ['Real dirctl daemon in Docker', 'OASF record: publish / find / pull', 'Metadata; does not run EVE'], 'store')
-d.box(450, 470, 300, 155, 'Compare the record', ['Course check compares hashes', 'And local lifecycle status', 'Does not import or invoke'])
-d.box(860, 470, 300, 155, 'Compose and execute', ['Select local capabilities', 'Validate the complete plan', 'Invoke the adopted interviewer'], 'au')
+d.box(450, 470, 300, 155, 'Check adopted bindings', ['Match contract and runtime hash', 'And local lifecycle status', 'Keep content IDs in the trace'])
+d.box(860, 470, 300, 155, 'Compose and execute', ['Allocate discovered AUs', 'Validate the complete plan', 'Invoke the adopted interviewer'], 'au')
 d.arrow('M340 220H450', 'adopt', (395, 205)); d.arrow('M750 220H860', 'register', (805, 205))
-d.arrow('M190 295V470', 'export contract template', (190, 390), dashed=True)
+d.arrow('M910 295V330H190V470', 'publish all running AUs + actual A2A cards', (550, 318), dashed=True)
 d.arrow('M340 545H450', 'pulled record', (395, 530), dashed=True)
 d.arrow('M960 295V365H600V470', 'local contract', (760, 353), dashed=True)
-d.arrow('M1090 295V470', 'runtime discovery', (1090, 405))
+d.arrow('M750 545H860', 'eligible AUs', (805, 530))
 d.text(40, 680, 'Dashed arrows carry descriptions. Publication in Directory never grants local execution permission.', 'sub')
-d.text(40, 715, 'The exported card can be the unadopted template or the registered card. Both paths are in the lab.', 'sub')
+d.text(40, 715, 'Sessions 3–4 require AGNTCY for every new plan. Missing or stale records stop discovery.', 'sub')
 d.text(40, 750, 'The same learner-authored EVE agent runs before and after adoption.', 'sub')
 d.save()
 
@@ -138,3 +138,162 @@ d.arrow('M960 465V520H782V575', 'approve', (850, 507))
 d.arrow('M1060 465V575', 'reject', (1100, 525))
 d.box(40, 725, 1120, 90, 'SQLite is authoritative; JSONL is an audit projection', ['A held draft survives restart. Identical review retries add no second release. External effects are not replayed.'], 'store')
 d.save()
+
+
+class Sequence:
+    """Time runs down the page; dashed arrows are replies, not optional calls."""
+
+    def __init__(self, name, title, subtitle, lanes):
+        self.name, self.title, self.subtitle = name, title, subtitle
+        self.lanes, self.rows = lanes, []
+
+    def message(self, source, target, lines, reply=False):
+        self.rows.append(('message', source, target, lines, reply))
+
+    def note(self, lines, kind='control'):
+        self.rows.append(('note', lines, kind))
+
+    def phase(self, label):
+        self.rows.append(('phase', label))
+
+    def save(self, footer):
+        row_heights = [92 if r[0] == 'message' else 52 + 24 * len(r[1]) if r[0] == 'note' else 52 for r in self.rows]
+        bottom = 190 + sum(row_heights)
+        height = bottom + 65 + 25 * len(footer)
+        xs = [110 + i * 980 / (len(self.lanes) - 1) for i in range(len(self.lanes))]
+        parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title desc">
+<title id="title">{escape(self.title)}</title><desc id="desc">{escape(self.subtitle)} Read from top to bottom. Solid arrows are requests; dashed arrows are replies. Shaded notes mark checks or limits.</desc>
+<defs><marker id="seq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0f618c"/></marker></defs>
+<style>text{{font-family:Arial,Helvetica,sans-serif;fill:#203847}}.title{{font-size:30px;font-weight:700}}.subtitle{{font-size:18px;fill:#536875}}.lane{{font-size:20px;font-weight:700}}.message{{font-size:18px;paint-order:stroke;stroke:white;stroke-width:9px;stroke-linejoin:round}}.note{{font-size:18px}}.phase{{font-size:20px;font-weight:700;fill:#0f618c}}</style>
+<rect width="1200" height="{height}" fill="white"/>
+<text x="35" y="45" class="title">{escape(self.title)}</text>
+<text x="35" y="78" class="subtitle">{escape(self.subtitle)}</text>''']
+        for x, (label, kind) in zip(xs, self.lanes):
+            bg, stroke = COLOURS[kind]
+            parts.append(f'<path d="M{x} 174V{bottom}" stroke="#bdcbd3" stroke-width="1.5" stroke-dasharray="5 7"/>')
+            parts.append(f'<rect x="{x-87}" y="112" width="174" height="62" rx="9" fill="{bg}" stroke="{stroke}"/>')
+            for j, line in enumerate(label):
+                y = 139 + j*23 if len(label) > 1 else 150
+                parts.append(f'<text x="{x}" y="{y}" class="lane" text-anchor="middle">{escape(line)}</text>')
+        y = 190
+        for row, row_height in zip(self.rows, row_heights):
+            if row[0] == 'phase':
+                parts.append(f'<rect x="25" y="{y}" width="1150" height="38" rx="7" fill="#f1f6f9"/>')
+                parts.append(f'<text x="42" y="{y+26}" class="phase">{escape(row[1])}</text>')
+            elif row[0] == 'note':
+                bg, stroke = COLOURS[row[2]]
+                parts.append(f'<rect x="35" y="{y+6}" width="1130" height="{row_height-18}" rx="8" fill="{bg}" stroke="{stroke}"/>')
+                for j, line in enumerate(row[1]):
+                    parts.append(f'<text x="52" y="{y+33+j*24}" class="note">{escape(line)}</text>')
+            else:
+                _, source, target, lines, reply = row
+                x1, x2 = xs[source], xs[target]
+                line_y = y + 73
+                dash = ' stroke-dasharray="7 5"' if reply else ''
+                parts.append(f'<path d="M{x1} {line_y}H{x2}" stroke="#0f618c" stroke-width="2"{dash} marker-end="url(#seq-arrow)"/>')
+                left = min(x1, x2) + 10
+                for j, line in enumerate(lines):
+                    parts.append(f'<text x="{left}" y="{y+27+j*24}" class="message">{escape(line)}</text>')
+            y += row_height
+        parts.append(f'<path d="M35 {bottom+12}H1165" stroke="#d8e3ea"/>')
+        for j, line in enumerate(footer):
+            parts.append(f'<text x="35" y="{bottom+44+j*25}" class="subtitle">{escape(line)}</text>')
+        OUT.joinpath(self.name + '.svg').write_text('\n'.join(parts) + '\n</svg>\n')
+
+
+s = Sequence('sequence-cv', 'From intent to result',
+             'Session 1 · follow the request, the choices and the returned evidence.',
+             [(['Studio'], 'plain'), (['Planner service'], 'control'), (['Registry'], 'store'),
+              (['Model services'], 'model'), (['Application AUs'], 'au')])
+s.phase('Prepare the work')
+s.message(0, 1, ['1  Submit input references,', 'job and emphasis'])
+s.message(1, 2, ['2  List capability cards'])
+s.message(2, 1, ['Contracts and lifecycle'], reply=True)
+s.message(1, 3, ['3  Ask the generation model to propose the required tasks'])
+s.message(3, 1, ['Proposed tasks and dependencies'], reply=True)
+s.note(['An invalid or failed proposal uses the recorded course fallback. Required responsibilities remain bounded.'])
+s.phase('Allocate and check before application execution')
+s.note(['4  Filter cards for approved lifecycle and compatible inputs/outputs. One eligible AU binds without a model call.'])
+s.message(1, 3, ['5  If several AUs are eligible, request a bounded decision'])
+s.message(3, 1, ['Chosen AU or no suitable capability, with available decision evidence'], reply=True)
+s.note(['6  Validate the whole composition before accepting bindings.', 'No fit, an invalid choice or a failed check holds the run before application AUs execute.'], 'stop')
+s.phase('Execute the accepted tasks in order')
+s.message(1, 4, ['7  Invoke over A2A: parser, selected evaluator, then reporter', 'Each task receives its required upstream outputs'])
+s.message(4, 1, ['Each AU returns outputs and observed signals before the next task runs'], reply=True)
+s.message(1, 0, ['8  Return result', 'and recorded trace'], reply=True)
+s.save(['Application AUs can call their declared tools or models inside their own boundary.',
+        'The allocator uses task purpose and job/emphasis, not CV contents. Uploaded job text is read before planning.',
+        'Lab: selection and composition checks. Production: authenticate callers and enforce access to each resource.'])
+
+s = Sequence('sequence-wiki', 'From source to stored knowledge',
+             'Session 2 · the evaluator asks for a judgement; the reporter controls publication.',
+             [(['Planner'], 'control'), (['Parser AU'], 'au'), (['Evaluator AU'], 'au'),
+              (['Decision API'], 'model'), (['Reporter AU'], 'au'), (['Wiki tool'], 'store')])
+s.phase('After the ingest plan has been allocated and checked')
+s.message(0, 1, ['1  Parse source'])
+s.message(1, 0, ['Fields and quotes'], reply=True)
+s.message(0, 2, ['2  Assess the extracted note and its source reference'])
+s.message(2, 3, ['3  Request promote,', 'reject or review'])
+s.message(3, 2, ['Choice and evidence'], reply=True)
+s.note(['4  Evaluator code checks uncertainty and usable passages. A doubtful promotion becomes review.',
+        'The parser uses generation. The promotion AU uses the bounded decision as its main model output.'])
+s.message(2, 0, ['Promotion result, decision evidence and retained parsed quotes'], reply=True)
+s.message(0, 4, ['5  Produce the ingest summary'])
+s.phase('Publish only when the promotion result permits it')
+s.message(4, 5, ['6  If promote=true,', 'call write_ingest'])
+s.message(5, 4, ['Storage result'], reply=True)
+s.note(['For reject or review, the reporter skips the write. The recorded run keeps the withheld material.',
+        'There is no separate human promotion queue in this implementation.'], 'stop')
+s.message(4, 0, ['7  Summary and stored/skipped result'], reply=True)
+s.save(['The wiki lane is a registered tool bridge backed by MCP. Requests and replies belong to the same run.',
+        'Lab: conditional writes and source references. A promotion does not establish that a source is true.',
+        'Production: distinguish permission to submit, promote, publish and retrieve; keep source provenance.'])
+
+s = Sequence('sequence-eve', 'Discover and invoke an adopted AU',
+             'Session 3 · publication prepares discovery; invocation crosses a different boundary.',
+             [(['Planner'], 'control'), (['Local registry'], 'store'), (['Directory', 'adapter'], 'control'),
+              (['AGNTCY', 'Directory'], 'store'), (['EVE bridge'], 'control'), (['EVE runtime'], 'au')])
+s.note(['Before a run: accept the native EVE agent, register its adopted bridge, then publish all active AU records.',
+        'session3-adopt performs the registration/publication setup; it is not repeated as part of each invocation.'])
+s.phase('Discover current records and match local adoption')
+s.message(0, 1, ['1  List local cards'])
+s.message(1, 0, ['Current local cards'], reply=True)
+s.message(0, 2, ['2  Request discovered AU records'])
+s.message(2, 3, ['3  Search and pull'])
+s.message(3, 2, ['OASF records and IDs'], reply=True)
+s.message(2, 0, ['Discovered records and content IDs'], reply=True)
+s.note(['4  Match records to approved local bindings, including contract, runtime endpoint and provenance.',
+        'Unavailable Directory or missing/stale current publications stop a new run before any AU invocation.'], 'stop')
+s.note(['5  Allocate the fixed task plan, then validate the composition. Parse the CV and assess fit first.'])
+s.phase('Invoke the interviewer with the earlier assessment')
+s.message(0, 4, ['6  A2A message/send: assessment, optional parsed CV and trace ID'])
+s.message(4, 5, ['7  Create session;', 'send bounded input'])
+s.message(5, 4, ['Final assistant text'], reply=True)
+s.message(4, 0, ['8  Parsed questions/report, presence signals and trace ID'], reply=True)
+s.save(['The bridge calls the real EVE client. A fresh native session is created for each invocation.',
+        'Lab: records match local adoption. This does not verify a publisher or grant per-action authority.',
+        'Production: verify supplier/runtime identity and enforce delegated permission at the invocation boundary.'])
+
+s = Sequence('sequence-review', 'Save, review and release the result',
+             'Session 4 · review refers to the saved output, including after a planner restart.',
+             [(['Human / Studio'], 'plain'), (['Planner service'], 'control'), (['Governance AU'], 'au'),
+              (['CV AUs'], 'au'), (['Case store'], 'store')])
+s.phase('Check the resolved plan before application work')
+s.message(1, 2, ['1  Check cards, context', 'and release policy'])
+s.message(2, 1, ['Proceed or reject,', 'with wiki evidence'], reply=True)
+s.note(['A rejected plan stops before any CV AU invocation. A declaration alone does not establish effective oversight.'], 'stop')
+s.message(1, 3, ['2  Execute the CV tasks in order'])
+s.message(3, 1, ['Assessment and report outputs'], reply=True)
+s.message(1, 4, ['3  Persist the exact draft, digest, held state and ordered events'])
+s.message(4, 1, ['Committed held case'], reply=True)
+s.phase('Reopen the saved draft and make a decision')
+s.message(0, 1, ['4  Open saved case'])
+s.message(1, 0, ['Same draft and digest', 'for human review'], reply=True)
+s.note(['A held draft survives restart. Reopening it uses saved state; it does not run the CV AUs again.'], 'store')
+s.message(0, 1, ['5  Review decision,', 'exact digest and notes'])
+s.message(1, 4, ['6  Check the digest and commit review with release or quarantine'])
+s.message(4, 1, ['Recorded outcome; identical retries add no new release'], reply=True)
+s.message(1, 0, ['7  Released result', 'or quarantine outcome'], reply=True)
+s.save(['Wrong digest, missing notes or a conflicting review cannot release a different result.',
+        'Lab: the reviewer is a configured label. Production requires an authenticated, authorised reviewer.',
+        'Release returns the reviewed payload. It does not perform a hiring action or undo earlier external effects.'])

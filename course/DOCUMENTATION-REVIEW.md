@@ -1,5 +1,38 @@
 # Course content review
 
+## Follow-up: sequences and security boundaries, 30 November 2026
+
+The participant route now includes four request/reply sequence diagrams, beside
+the relevant CV, wiki, EVE and held-review steps and in the architecture guide.
+These supplement the six existing component/flow diagrams. Time runs down each
+sequence; the pictures show returned results, conditional calls and refusal
+points. Lab checks and additional production identity/permission requirements
+are explicitly distinguished.
+
+Learner-facing references to an unexplained remote teaching machine now say
+which machine hosts Docker or Directory. Dated validation evidence and instructor
+remote-host guidance remain intact. The diagram generator now reproduces the
+current AGNTCY discovery/adoption flow instead of restoring its earlier local
+discovery path.
+
+The EVE walkthrough includes comparison of a deliberately mismatched copy of a
+record. It changes neither the published record nor the live local binding.
+CV allocation holds, wiki withheld writes and the existing optional repeated-
+review API check are connected to their boundaries. The latter distinguishes
+completed-review conflict protection from the fresh held-result digest check.
+No runtime, provider, launcher, policy threshold or authentication infrastructure
+changed in this documentation pass.
+
+Validation for this follow-up: the four SVGs were rendered and visually checked;
+their text stays within the SVG canvas. All ten diagrams parse as XML and
+regenerate deterministically, with the six prior SVGs unchanged. All 117 local
+links in the edited guides resolve. The 15 course-document route tests pass,
+including serving every diagram. Flow semantics were checked against the
+planner, allocation, Directory adapter, promotion and case-store code. This is
+not a new live-provider or fresh laptop walkthrough claim.
+
+## Earlier review
+
 Reviewed on 25 October 2026 for a fresh checkout of `main`. The review covered
 setup, all four session walkthroughs and their supporting exercises, architecture
 and service/tool references, Studio navigation and instructions, fixtures, seed

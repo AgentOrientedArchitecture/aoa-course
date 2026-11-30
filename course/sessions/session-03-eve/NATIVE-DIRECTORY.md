@@ -27,7 +27,7 @@ This part uses macOS/Linux shell commands. On Windows, run the whole Session 3 D
 python3 scripts/directory-lab.py start
 ```
 
-Leave that terminal open, or run the service under a persistent remote terminal on Spark. It listens on loopback port 8890 and keeps its state under `.course-data/directory`. This is AGNTCY Directory v1.8.0, not an imitation registry. Stop it with Ctrl+C in that terminal; the course's `down` script stops Compose services and does not stop this separate host process.
+Leave that terminal open, or run the service in a persistent terminal session on the machine hosting Directory. It listens on loopback port 8890 and keeps its state under `.course-data/directory`. This is AGNTCY Directory v1.8.0, not an imitation registry. Stop it with Ctrl+C in that terminal; the course's `down` script stops Compose services and does not stop this separate host process.
 
 The helper uses an insecure local connection. The installer records the downloaded binary's hash; it does not verify a publisher signature. Neither is a production trust configuration.
 

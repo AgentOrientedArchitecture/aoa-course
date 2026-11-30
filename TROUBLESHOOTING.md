@@ -111,7 +111,7 @@ At `eve-workshop>`, `pwd` should show `/workshop`. The host launcher prints the
 host and checkout folder backing that mount. The generated files belong under
 `system/agents-eve/workshop/agent/` in that exact checkout.
 
-A terminal window on the Mac can still be an SSH session on Spark. Check the
+A terminal window on your laptop can still be an SSH session on another machine. Check the
 host shown by the launcher, and compare the folder with the editor. Run `exit`
 to leave the EVE shell and inspect the host checkout. Do not initialise a
 second copy until the active host and mount are clear.

@@ -42,6 +42,13 @@ is true. This is distinct from Session 1's choice of which AU should run.
 
 ## 2. Ingest a relevant note
 
+![Wiki request, bounded judgement and conditional write sequence](../../diagrams/sequence-wiki.svg)
+
+The diagram begins after the ingest plan is allocated. The planner calls each
+AU in order. The evaluator asks the decision service for its judgement; the
+reporter still runs for all outcomes, but only calls the wiki tool when
+`promotion.promote=true`.
+
 Return to **Studio · all controls** and choose **Ingest**. Drop this file into
 **Source material**, or paste its contents:
 
@@ -91,6 +98,12 @@ For a `reject` or `review` outcome, verify `promotion.promote=false` and the
 reporter's `stored.skipped=true`. No `write_ingest` call should have been made
 for that run. If you later inspect the graph, distinguish existing nodes from
 new content; earlier ingests remain on disk.
+
+**Security boundary:** source content is evidence, not an instruction to change
+the promotion policy. Inspect the original source and the retained quotes.
+Conditional writing is an implemented control here; separate authenticated
+submitter, promoter and publisher roles are not. In a business wiki, decide
+who may perform each action and who may retrieve the resulting knowledge.
 
 The caller changes a low-probability choice to `review`. A `promote` choice
 without usable passages also becomes `review`. The configured probability

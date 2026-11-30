@@ -55,7 +55,7 @@ studio, or AOA bridge. The container opens at `/workshop`, bind-mounted from:
 system/agents-eve/workshop/
 ```
 
-The launcher prints the machine name and the full **host workshop folder** before opening the shell. Check that it is the checkout you opened in your editor. `/workshop` is the container path; a shell connected to Spark writes to Spark, not this laptop.
+The launcher prints the machine name and the full **host workshop folder** before opening the shell. Check that it is the checkout you opened in your editor. `/workshop` is the container path; a shell connected to another machine writes to that machine, not this laptop.
 
 The checked-in workspace is a pinned package shell with no authored agent. At
 the `eve-workshop>` prompt, initialise it yourself:
@@ -386,6 +386,14 @@ None of these alone proves the agent's behaviour or grants permission to run it.
 
 ## Checkpoint 7 — run the composed workflow
 
+![AGNTCY discovery, local binding checks and EVE invocation sequence](../../diagrams/sequence-eve.svg)
+
+Read the two phases separately. Checkpoint 5 published the adopted capabilities.
+For each new run, the planner reads the local cards and asks the course adapter
+for Directory records. It checks those records before allocating the fixed
+plan. The later A2A call goes to the adopted bridge, which starts an EVE session
+and returns the agent's output. Directory does not execute that call.
+
 Return to Studio's **Studio · all controls** view and choose **CV fit + interview**.
 Drop or paste these synthetic fixtures into the CV and job-description fields:
 
@@ -424,6 +432,28 @@ Keep the trace ID and record content ID with your observations. The proof is the
 completed composition and its evidence, not merely a catalogue card appearing.
 
 ## Checkpoint 8 — test the discovery boundary
+
+First inspect a record mismatch without changing the live registry or Directory:
+
+1. In your editor, open `.course-data/interviewer-discovered.json` from
+   Checkpoint 6 and **Save As** `.course-data/interviewer-mismatch.json`.
+2. In that copy only, change `annotations["aoa/contract-sha256"]` to
+   `"deliberately-mismatched"`. Keep the original record unchanged.
+3. Run `./scripts/directory.sh check interviewer-mismatch.json` on macOS/Linux,
+   or `scripts\directory.bat check interviewer-mismatch.json` on Windows.
+4. Inspect `matching_local_contract=false` and `locally_eligible=false`.
+   `execution_authorised` remains false. The command may exit successfully
+   because it completed the comparison; read the result fields.
+
+This checks a copied declaration's consistency. It does not submit the altered
+record for runtime discovery, authenticate a publisher or test invocation
+permission. The binding checks made during a real run also cover the runtime
+endpoint and provenance, as shown in the sequence.
+
+**Security boundary:** separate finding a description, accepting an
+implementation and allowing an action. The course records local adoption and
+checks published bindings. A production integration also needs verified
+publisher/runtime identity and scoped, revocable authority for each call.
 
 After a successful run, stop **only Directory**:
 
